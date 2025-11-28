@@ -1,0 +1,1707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>WeqiTweaks - Best Gaming PC Tweaks</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="WeqiTweaks removes bloatware and optimizes your PC for higher FPS, lower input delay, and reduced ping. Get smoother gameplay and precision hit registration tweaks for competitive shooters.">
+  <style>
+    :root {
+      --bg: #030712;
+      --bg-secondary: #050816;
+      --accent: #22c55e;
+      --accent-soft: rgba(34, 197, 94, 0.15);
+      --accent-strong: rgba(34, 197, 94, 0.35);
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --border: rgba(148, 163, 184, 0.35);
+      --danger: #f97373;
+      --radius-lg: 18px;
+      --radius-xl: 26px;
+      --shadow-soft: 0 18px 45px rgba(15, 23, 42, 0.85);
+      --transition-fast: 0.18s ease-out;
+      --transition-med: 0.25s ease-out;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text",
+        "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #020617 0, #020617 18%, #020617 24%, #000 70%);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    main {
+      min-height: 100vh;
+    }
+
+    /* ---- Layout helpers ---- */
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    .glass {
+      background: radial-gradient(circle at top left, rgba(34, 197, 94, 0.06) 0, transparent 40%),
+                  radial-gradient(circle at top right, rgba(56, 189, 248, 0.08) 0, transparent 50%),
+                  rgba(15, 23, 42, 0.92);
+      border-radius: var(--radius-xl);
+      border: 1px solid rgba(148, 163, 184, 0.45);
+      box-shadow: var(--shadow-soft);
+      backdrop-filter: blur(22px) saturate(130%);
+    }
+
+    /* ---- Navbar ---- */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      backdrop-filter: blur(16px);
+      background: linear-gradient(to bottom, rgba(3, 7, 18, 0.94), rgba(3, 7, 18, 0.75), transparent);
+      border-bottom: 1px solid rgba(15, 23, 42, 0.8);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.9rem 0;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .logo-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 0, #bbf7d0 0, #4ade80 18%, #22c55e 40%, #16a34a 70%);
+      box-shadow: 0 10px 25px rgba(34, 197, 94, 0.65);
+      color: #022c22;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      font-size: 1.05rem;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+
+    .brand-title {
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      text-transform: uppercase;
+    }
+
+    .brand-sub {
+      font-size: 0.7rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.4rem;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .nav-links a {
+      position: relative;
+      padding-bottom: 3px;
+      transition: color var(--transition-fast);
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 1px;
+      border-radius: 999px;
+      background: linear-gradient(to right, #22c55e, #a855f7);
+      transition: width var(--transition-fast);
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .nav-ghost-btn,
+    .nav-solid-btn,
+    .nav-cart-btn {
+      border-radius: 999px;
+      font-size: 0.8rem;
+      padding: 0.45rem 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      background: transparent;
+      color: var(--muted);
+      transition: all var(--transition-fast);
+    }
+
+    .nav-ghost-btn {
+      border-color: rgba(148, 163, 184, 0.45);
+    }
+
+    .nav-ghost-btn:hover {
+      border-color: rgba(148, 163, 184, 0.8);
+      color: var(--text);
+      transform: translateY(-1px);
+    }
+
+    .nav-solid-btn {
+      background: radial-gradient(circle at 0 0, #bbf7d0 0, #4ade80 30%, #22c55e 65%, #16a34a 100%);
+      color: #022c22;
+      font-weight: 600;
+      border-color: rgba(21, 128, 61, 0.6);
+      box-shadow: 0 10px 30px rgba(34, 197, 94, 0.7);
+    }
+
+    .nav-solid-btn:hover {
+      filter: brightness(1.05);
+      transform: translateY(-1px) translateZ(0);
+    }
+
+    .nav-cart-btn {
+      border-color: rgba(148, 163, 184, 0.45);
+      border-radius: 999px;
+      padding: 0.45rem 0.75rem;
+    }
+
+    .nav-cart-btn span {
+      font-size: 0.78rem;
+      background: rgba(15, 23, 42, 0.9);
+      border-radius: 999px;
+      padding: 0.15rem 0.38rem;
+    }
+
+    /* Mobile nav toggle */
+    .nav-menu-toggle {
+      display: none;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.45);
+      padding: 0.35rem 0.8rem;
+      background: rgba(15, 23, 42, 0.95);
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    /* ---- Hero ---- */
+    .hero {
+      padding: 3rem 0 4.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-bg-orbit {
+      position: absolute;
+      inset: -200px;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 20% 0, rgba(34, 197, 94, 0.12), transparent 55%),
+        radial-gradient(circle at 80% 0, rgba(59, 130, 246, 0.1), transparent 55%),
+        radial-gradient(circle at 10% 60%, rgba(248, 250, 252, 0.03), transparent 60%);
+      mix-blend-mode: screen;
+      opacity: 0.8;
+    }
+
+    .hero-inner {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      gap: 2rem;
+      align-items: center;
+      z-index: 1;
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      background: radial-gradient(circle at top left, rgba(34, 197, 94, 0.25), rgba(15, 23, 42, 0.95));
+      font-size: 0.72rem;
+      color: #bbf7d0;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    .hero-pill-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #4ade80;
+      box-shadow: 0 0 14px rgba(74, 222, 128, 0.9);
+    }
+
+    .hero-heading {
+      font-size: clamp(2.4rem, 4vw, 3rem);
+      line-height: 1.05;
+      letter-spacing: -0.05em;
+      margin-bottom: 0.9rem;
+    }
+
+    .hero-heading span {
+      background: linear-gradient(120deg, #22c55e, #a855f7, #38bdf8);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero-subtitle {
+      font-size: 0.98rem;
+      color: var(--muted);
+      max-width: 32rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .btn-primary,
+    .btn-secondary {
+      border-radius: 999px;
+      padding: 0.7rem 1.4rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.9rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all var(--transition-med);
+    }
+
+    .btn-primary {
+      background: radial-gradient(circle at 0 0, #bbf7d0 0, #4ade80 30%, #22c55e 65%, #16a34a 100%);
+      color: #022c22;
+      font-weight: 600;
+      border-color: rgba(21, 128, 61, 0.7);
+      box-shadow: 0 18px 40px rgba(34, 197, 94, 0.75);
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.05);
+      transform: translateY(-2px) translateZ(0);
+      box-shadow: 0 22px 50px rgba(34, 197, 94, 0.85);
+    }
+
+    .btn-secondary {
+      background: rgba(15, 23, 42, 0.95);
+      color: var(--text);
+      border-color: rgba(148, 163, 184, 0.6);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(15, 23, 42, 1);
+      border-color: rgba(148, 163, 184, 0.9);
+      transform: translateY(-1px);
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.35rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      background: rgba(15, 23, 42, 0.92);
+    }
+
+    .hero-badge-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--accent);
+      box-shadow: 0 0 10px rgba(34, 197, 94, 0.7);
+    }
+
+    .hero-right {
+      position: relative;
+    }
+
+    .hero-panel {
+      position: relative;
+      padding: 1.2rem 1.2rem 1rem;
+      border-radius: 22px;
+      background: radial-gradient(circle at top left, rgba(34, 197, 94, 0.18), transparent 55%),
+                  radial-gradient(circle at bottom right, rgba(56, 189, 248, 0.1), transparent 55%),
+                  rgba(15, 23, 42, 0.98);
+      border: 1px solid rgba(148, 163, 184, 0.56);
+      box-shadow: 0 22px 55px rgba(15, 23, 42, 0.9);
+      overflow: hidden;
+    }
+
+    .hero-panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.8rem;
+    }
+
+    .hero-panel-title {
+      font-size: 0.86rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .hero-panel-chip {
+      font-size: 0.68rem;
+      padding: 0.22rem 0.55rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.7);
+      background: rgba(15, 23, 42, 0.9);
+      color: var(--muted);
+    }
+
+    .hero-panel-main {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .hero-panel-main-left h3 {
+      font-size: 1.05rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .hero-panel-main-left p {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 0.9rem;
+    }
+
+    .hero-kpi-row {
+      display: flex;
+      gap: 0.7rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .hero-kpi {
+      flex: 1;
+      background: rgba(15, 23, 42, 0.9);
+      border-radius: 16px;
+      padding: 0.55rem 0.7rem;
+      border: 1px solid rgba(30, 64, 175, 0.7);
+      font-size: 0.75rem;
+    }
+
+    .hero-kpi-label {
+      color: var(--muted);
+      margin-bottom: 0.1rem;
+    }
+
+    .hero-kpi-value {
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .hero-panel-main-right {
+      position: relative;
+      padding: 0.6rem;
+      border-radius: 18px;
+      background: radial-gradient(circle at top, rgba(34, 197, 94, 0.2), transparent 65%),
+                  rgba(15, 23, 42, 0.95);
+      border: 1px solid rgba(55, 65, 81, 0.9);
+    }
+
+    .hero-graph-labels {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.4rem;
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    .hero-graph-bars {
+      display: flex;
+      gap: 0.25rem;
+      height: 76px;
+      align-items: flex-end;
+    }
+
+    .hero-bar {
+      flex: 1;
+      border-radius: 999px;
+      background: linear-gradient(to top, rgba(30, 64, 175, 0.6), rgba(59, 130, 246, 0.1));
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-bar-fill {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      border-radius: inherit;
+      background: linear-gradient(to top, #22c55e, #a855f7);
+      transform-origin: bottom;
+      transform: scaleY(0.3);
+      transition: transform 0.6s cubic-bezier(0.21, 0.62, 0.25, 1);
+    }
+
+    .hero-bar-label {
+      position: absolute;
+      top: 4px;
+      left: 6px;
+      font-size: 0.6rem;
+      color: #e5e7eb;
+      text-shadow: 0 0 4px rgba(15, 23, 42, 0.9);
+    }
+
+    .hero-panel-footer {
+      margin-top: 0.8rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    .hero-panel-footer strong {
+      color: #22c55e;
+      font-weight: 500;
+    }
+
+    /* ---- Section titles ---- */
+    section {
+      padding: 2.75rem 0;
+      position: relative;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .section-kicker {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--muted);
+      margin-bottom: 0.4rem;
+    }
+
+    .section-title {
+      font-size: 1.7rem;
+      letter-spacing: -0.04em;
+      margin-bottom: 0.3rem;
+    }
+
+    .section-sub {
+      font-size: 0.9rem;
+      color: var(--muted);
+      max-width: 30rem;
+      margin: 0.25rem auto 0;
+    }
+
+    /* ---- Why Choose Us ---- */
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .why-card {
+      border-radius: var(--radius-lg);
+      padding: 1.1rem;
+      border: 1px solid var(--border);
+      background: radial-gradient(circle at top left, rgba(34, 197, 94, 0.12), transparent 55%),
+                  rgba(15, 23, 42, 0.94);
+      box-shadow: 0 14px 30px rgba(15, 23, 42, 0.85);
+      position: relative;
+      overflow: hidden;
+      transform: translateY(8px);
+      opacity: 0;
+      transition: transform 0.55s cubic-bezier(0.19, 0.9, 0.22, 1),
+                  opacity 0.55s ease-out,
+                  box-shadow var(--transition-med),
+                  border-color var(--transition-med),
+                  background var(--transition-med);
+    }
+
+    .why-card::before {
+      content: "";
+      position: absolute;
+      inset: -30%;
+      background: radial-gradient(circle at top, rgba(34, 197, 94, 0.12), transparent 60%);
+      opacity: 0;
+      transition: opacity var(--transition-med);
+    }
+
+    .why-card h3 {
+      font-size: 0.95rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .why-card p {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .why-card-icon {
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      background: rgba(34, 197, 94, 0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .why-card.visible {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .why-card:hover {
+      border-color: rgba(34, 197, 94, 0.6);
+      box-shadow: 0 22px 50px rgba(22, 101, 52, 0.6);
+    }
+
+    .why-card:hover::before {
+      opacity: 1;
+    }
+
+    /* ---- Trusted by the Best ---- */
+    .trusted-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      justify-content: center;
+    }
+
+    .trusted-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      background: rgba(15, 23, 42, 0.98);
+      font-size: 0.78rem;
+      color: var(--muted);
+      transition: all var(--transition-fast);
+    }
+
+    .trusted-pill-avatar {
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      background: linear-gradient(to bottom right, #22c55e, #0ea5e9);
+    }
+
+    .trusted-pill strong {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .trusted-pill:hover {
+      border-color: rgba(34, 197, 94, 0.7);
+      transform: translateY(-1px);
+    }
+
+    /* ---- Game Tests ---- */
+    .games-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .game-card {
+      border-radius: var(--radius-lg);
+      padding: 1rem;
+      background: rgba(15, 23, 42, 0.96);
+      border: 1px solid rgba(30, 64, 175, 0.7);
+      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.9);
+      position: relative;
+      overflow: hidden;
+      transform: translateY(14px);
+      opacity: 0;
+      transition: transform 0.6s cubic-bezier(0.2, 0.85, 0.24, 1),
+                  opacity 0.6s ease-out,
+                  border-color var(--transition-med),
+                  box-shadow var(--transition-med);
+    }
+
+    .game-card.visible {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .game-name {
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+    }
+
+    .game-boost {
+      font-size: 0.8rem;
+      color: #4ade80;
+      margin-bottom: 0.4rem;
+    }
+
+    .game-fps {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      margin-bottom: 0.7rem;
+    }
+
+    .fps-label {
+      color: var(--muted);
+      font-size: 0.75rem;
+    }
+
+    .fps-value {
+      font-weight: 600;
+    }
+
+    .game-bar-bg {
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(30, 64, 175, 0.5);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .game-bar-fill {
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: linear-gradient(to right, #22c55e, #a855f7);
+      transform-origin: left;
+      transform: scaleX(0.3);
+      transition: transform 0.5s cubic-bezier(0.19, 0.9, 0.22, 1);
+    }
+
+    .game-label-row {
+      margin-top: 0.45rem;
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.66rem;
+      color: var(--muted);
+    }
+
+    /* ---- Reviews ---- */
+    .reviews-wrapper {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.9fr);
+      gap: 1.8rem;
+      align-items: center;
+    }
+
+    .reviews-text {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .reviews-pill-row {
+      display: flex;
+      gap: 0.8rem;
+      margin-top: 1rem;
+      flex-wrap: wrap;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .reviews-pill {
+      padding: 0.4rem 0.8rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      background: rgba(15, 23, 42, 0.98);
+    }
+
+    .review-card {
+      border-radius: var(--radius-xl);
+      padding: 1.4rem;
+      background: radial-gradient(circle at top, rgba(34, 197, 94, 0.18), transparent 60%),
+                  rgba(15, 23, 42, 0.96);
+      border: 1px solid rgba(148, 163, 184, 0.7);
+      box-shadow: 0 18px 45px rgba(15, 23, 42, 0.9);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .review-text {
+      font-size: 0.86rem;
+      color: var(--text);
+      margin-bottom: 0.8rem;
+    }
+
+    .review-meta {
+      font-size: 0.77rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .stars {
+      display: flex;
+      gap: 0.18rem;
+      font-size: 0.8rem;
+      color: #facc15;
+    }
+
+    .review-controls {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 0.9rem;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .review-nav-btns {
+      display: inline-flex;
+      gap: 0.45rem;
+    }
+
+    .circle-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.7);
+      background: rgba(15, 23, 42, 0.96);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+      font-size: 0.8rem;
+    }
+
+    .circle-btn:hover {
+      border-color: rgba(34, 197, 94, 0.9);
+      transform: translateY(-1px);
+    }
+
+    /* ---- FAQ ---- */
+    .faq-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: 1.6rem;
+      align-items: flex-start;
+    }
+
+    .faq-card {
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      background: rgba(15, 23, 42, 0.96);
+      padding: 1.1rem 1.2rem;
+      margin-bottom: 0.7rem;
+    }
+
+    .faq-question {
+      font-size: 0.86rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+    }
+
+    .faq-question strong {
+      font-weight: 600;
+    }
+
+    .faq-toggle {
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+    }
+
+    .faq-answer {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 0.55rem;
+      display: none;
+    }
+
+    .faq-card.open .faq-answer {
+      display: block;
+    }
+
+    /* ---- Footer ---- */
+    footer {
+      border-top: 1px solid rgba(15, 23, 42, 0.9);
+      background: radial-gradient(circle at top, rgba(15, 23, 42, 1), #020617 60%, #000 100%);
+      padding: 2.4rem 0 2.2rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) repeat(3, minmax(0, 0.7fr));
+      gap: 1.8rem;
+      margin-bottom: 1.8rem;
+    }
+
+    .footer-brand {
+      max-width: 18rem;
+    }
+
+    .footer-brand h3 {
+      font-size: 1rem;
+      letter-spacing: -0.04em;
+      margin-bottom: 0.3rem;
+    }
+
+    .footer-brand p {
+      font-size: 0.8rem;
+    }
+
+    .footer-socials {
+      display: flex;
+      gap: 0.5rem;
+      margin-top: 0.7rem;
+    }
+
+    .footer-social {
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+    }
+
+    .footer-social:hover {
+      border-color: rgba(34, 197, 94, 0.9);
+      transform: translateY(-1px);
+    }
+
+    .footer-col h4 {
+      margin-bottom: 0.55rem;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: #e5e7eb;
+    }
+
+    .footer-col ul {
+      list-style: none;
+      display: grid;
+      gap: 0.25rem;
+    }
+
+    .footer-col a {
+      font-size: 0.78rem;
+      color: var(--muted);
+      transition: color var(--transition-fast);
+    }
+
+    .footer-col a:hover {
+      color: var(--text);
+    }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid rgba(15, 23, 42, 0.9);
+      padding-top: 1rem;
+      font-size: 0.75rem;
+    }
+
+    .footer-bottom-links {
+      display: flex;
+      gap: 0.9rem;
+    }
+
+    /* ---- Scroll reveal utility ---- */
+    .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.6s ease-out, transform 0.6s cubic-bezier(0.2, 0.85, 0.24, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ---- Responsive ---- */
+    @media (max-width: 960px) {
+      .hero-inner {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .hero-right {
+        order: -1;
+      }
+
+      .why-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .games-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .reviews-wrapper {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .faq-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .footer-top {
+        grid-template-columns: minmax(0, 1.4fr) repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 720px) {
+      .nav-links,
+      .nav-right {
+        display: none;
+      }
+
+      .nav-menu-toggle {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.25rem;
+      }
+
+      .hero {
+        padding-top: 2rem;
+      }
+
+      .why-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .games-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .footer-top {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.6rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="nav-left">
+        <div class="logo-pill">WQ</div>
+        <div class="brand">
+          <div class="brand-title">WeqiTweaks</div>
+          <div class="brand-sub">PC OPTIMIZATION</div>
+        </div>
+      </div>
+      <nav class="nav-links">
+        <a href="#hero">Home</a>
+        <a href="#products">Products</a>
+        <a href="#affiliate">Affiliate</a>
+        <a href="#about">About Us</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="nav-right">
+        <button class="nav-ghost-btn" data-sound="hover">Log in</button>
+        <button class="nav-solid-btn" data-sound="click">Black Friday Deals</button>
+        <button class="nav-cart-btn" data-sound="hover">
+          🛒 <span>0</span>
+        </button>
+      </div>
+      <button class="nav-menu-toggle" data-sound="click">
+        ☰ Menu
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="hero">
+      <div class="hero-bg-orbit"></div>
+      <div class="container hero-inner">
+        <div class="hero-left">
+          <div class="hero-pill">
+            <div class="hero-pill-dot"></div>
+            <span>Faster • Smoother • Sharper</span>
+          </div>
+          <h1 class="hero-heading">
+            Optimize your PC for <span>Competitive Gaming</span>
+          </h1>
+          <p class="hero-subtitle">
+            WeqiTweaks strips useless background clutter and fine-tunes Windows, drivers, network, and input
+            so your games feel instant, consistent, and razor-sharp — every single round.
+          </p>
+          <div class="hero-buttons">
+            <button class="btn-primary" data-sound="click">
+              Explore Services →
+            </button>
+            <button class="btn-secondary" data-sound="hover" onclick="window.open('https://discord.gg/yourweqilink', '_blank')">
+              Try For Free on Discord
+            </button>
+          </div>
+          <div class="hero-badges">
+            <div class="hero-badge">
+              <div class="hero-badge-dot"></div>
+              No Risk • Free to Test
+            </div>
+            <div class="hero-badge">
+              <div class="hero-badge-dot"></div>
+              Discord Support 24/7
+            </div>
+            <div class="hero-badge">
+              10,000+ Customers
+            </div>
+            <div class="hero-badge">
+              50,000+ Users
+            </div>
+          </div>
+        </div>
+        <div class="hero-right">
+          <div class="hero-panel reveal">
+            <div class="hero-panel-header">
+              <div class="hero-panel-title">Weqi Control Panel</div>
+              <div class="hero-panel-chip">Live Session • Safe</div>
+            </div>
+            <div class="hero-panel-main">
+              <div class="hero-panel-main-left">
+                <h3>PC Optimization Snapshot</h3>
+                <p>Preview how much headroom and stability you gain once WeqiTweaks is applied to your setup.</p>
+                <div class="hero-kpi-row">
+                  <div class="hero-kpi">
+                    <div class="hero-kpi-label">Average FPS</div>
+                    <div class="hero-kpi-value">+42%</div>
+                  </div>
+                  <div class="hero-kpi">
+                    <div class="hero-kpi-label">Input Delay</div>
+                    <div class="hero-kpi-value">-31%</div>
+                  </div>
+                </div>
+                <div class="hero-kpi-row">
+                  <div class="hero-kpi">
+                    <div class="hero-kpi-label">Packet Loss</div>
+                    <div class="hero-kpi-value">-18%</div>
+                  </div>
+                  <div class="hero-kpi">
+                    <div class="hero-kpi-label">System Bloat</div>
+                    <div class="hero-kpi-value">-63%</div>
+                  </div>
+                </div>
+              </div>
+              <div class="hero-panel-main-right">
+                <div class="hero-graph-labels">
+                  <span>With WeqiTweaks</span>
+                  <span>Without</span>
+                </div>
+                <div class="hero-graph-bars">
+                  <div class="hero-bar">
+                    <div class="hero-bar-fill" data-fill="0.95"></div>
+                    <div class="hero-bar-label">Frames</div>
+                  </div>
+                  <div class="hero-bar">
+                    <div class="hero-bar-fill" data-fill="0.78"></div>
+                    <div class="hero-bar-label">Hitreg</div>
+                  </div>
+                  <div class="hero-bar">
+                    <div class="hero-bar-fill" data-fill="0.72"></div>
+                    <div class="hero-bar-label">Stability</div>
+                  </div>
+                  <div class="hero-bar">
+                    <div class="hero-bar-fill" data-fill="0.84"></div>
+                    <div class="hero-bar-label">Latency</div>
+                  </div>
+                </div>
+                <div class="hero-panel-footer">
+                  <span>Profile: <strong>Performance / Low Latency</strong></span>
+                  <span>Safe • Reversible • Backup first</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHY CHOOSE WEQI -->
+    <section id="products">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">Why Choose Weqi</div>
+          <h2 class="section-title">Experience game-changing optimization</h2>
+          <p class="section-sub">
+            Built for competitive players who want the feel of a hardware upgrade — without buying new parts.
+          </p>
+        </div>
+        <div class="why-grid">
+          <div class="why-card">
+            <div class="why-card-icon">⚡</div>
+            <h3>Increase FPS</h3>
+            <p>Targeted OS, driver, and game-level tweaks remove bottlenecks, raise minimum FPS, and keep your frame pacing consistent.</p>
+          </div>
+          <div class="why-card">
+            <div class="why-card-icon">🌐</div>
+            <h3>Decrease Ping</h3>
+            <p>Smart DNS, routing, and QoS rules reduce spikes and stabilize your connection to game servers worldwide.</p>
+          </div>
+          <div class="why-card">
+            <div class="why-card-icon">🎯</div>
+            <h3>Reduce Latency</h3>
+            <p>Lower input delay by tuning timers, background services, and scheduling so your clicks hit when you expect.</p>
+          </div>
+          <div class="why-card">
+            <div class="why-card-icon">🎮</div>
+            <h3>Boost Aim Consistency</h3>
+            <p>With smoother frames and less stutter, tracking and micro-corrections feel fully under your control.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRUSTED BY -->
+    <section id="affiliate">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">Trusted by the best</div>
+          <h2 class="section-title">Chosen by creators & competitive players</h2>
+          <p class="section-sub">
+            WeqiTweaks is tuned side-by-side with content creators, ranked grinders, and scrim players across multiple titles.
+          </p>
+        </div>
+        <div class="trusted-row">
+          <a class="trusted-pill" href="#" target="_blank">
+            <div class="trusted-pill-avatar"></div>
+            <div>
+              <strong>Bandzrt</strong><br>
+              <span>Content Creator</span>
+            </div>
+          </a>
+          <a class="trusted-pill" href="#" target="_blank">
+            <div class="trusted-pill-avatar"></div>
+            <div>
+              <strong>Skayter</strong><br>
+              <span>Fortnite Pro</span>
+            </div>
+          </a>
+          <a class="trusted-pill" href="#" target="_blank">
+            <div class="trusted-pill-avatar"></div>
+            <div>
+              <strong>Chica</strong><br>
+              <span>Twitch Streamer</span>
+            </div>
+          </a>
+          <a class="trusted-pill" href="#" target="_blank">
+            <div class="trusted-pill-avatar"></div>
+            <div>
+              <strong>clipzz</strong><br>
+              <span>Content Creator</span>
+            </div>
+          </a>
+          <a class="trusted-pill" href="#" target="_blank">
+            <div class="trusted-pill-avatar"></div>
+            <div>
+              <strong>NinjSZN</strong><br>
+              <span>Content Creator</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- GAME TESTS -->
+    <section>
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">Real-world tests</div>
+          <h2 class="section-title">See gains in your favorite games</h2>
+          <p class="section-sub">
+            Tested on a mid-high tier setup with typical background clutter, then fully cleaned and optimized with WeqiTweaks.
+          </p>
+        </div>
+        <div class="games-grid">
+          <!-- Fortnite -->
+          <div class="game-card" data-bar="0.78">
+            <div class="game-name">Fortnite</div>
+            <div class="game-boost">+39% FPS</div>
+            <div class="game-fps">
+              <div>
+                <div class="fps-label">With WeqiTweaks</div>
+                <div class="fps-value">542 FPS</div>
+              </div>
+              <div>
+                <div class="fps-label">Without</div>
+                <div class="fps-value">389 FPS</div>
+              </div>
+            </div>
+            <div class="game-bar-bg">
+              <div class="game-bar-fill"></div>
+            </div>
+            <div class="game-label-row">
+              <span>Competitive low settings</span>
+              <span>i7 / RTX 3070 / 32GB</span>
+            </div>
+          </div>
+
+          <!-- Valorant -->
+          <div class="game-card" data-bar="0.8">
+            <div class="game-name">Valorant</div>
+            <div class="game-boost">+39% FPS</div>
+            <div class="game-fps">
+              <div>
+                <div class="fps-label">With WeqiTweaks</div>
+                <div class="fps-value">612 FPS</div>
+              </div>
+              <div>
+                <div class="fps-label">Without</div>
+                <div class="fps-value">440 FPS</div>
+              </div>
+            </div>
+            <div class="game-bar-bg">
+              <div class="game-bar-fill"></div>
+            </div>
+            <div class="game-label-row">
+              <span>Low / high refresh</span>
+              <span>i7 / RTX 3070 / 32GB</span>
+            </div>
+          </div>
+
+          <!-- Minecraft -->
+          <div class="game-card" data-bar="1">
+            <div class="game-name">Minecraft</div>
+            <div class="game-boost">+107% FPS</div>
+            <div class="game-fps">
+              <div>
+                <div class="fps-label">With WeqiTweaks</div>
+                <div class="fps-value">1151 FPS</div>
+              </div>
+              <div>
+                <div class="fps-label">Without</div>
+                <div class="fps-value">556 FPS</div>
+              </div>
+            </div>
+            <div class="game-bar-bg">
+              <div class="game-bar-fill"></div>
+            </div>
+            <div class="game-label-row">
+              <span>PvP focused config</span>
+              <span>i7 / RTX 3070 / 32GB</span>
+            </div>
+          </div>
+
+          <!-- Roblox -->
+          <div class="game-card" data-bar="0.9">
+            <div class="game-name">Roblox</div>
+            <div class="game-boost">+158% FPS</div>
+            <div class="game-fps">
+              <div>
+                <div class="fps-label">With WeqiTweaks</div>
+                <div class="fps-value">310 FPS</div>
+              </div>
+              <div>
+                <div class="fps-label">Without</div>
+                <div class="fps-value">120 FPS</div>
+              </div>
+            </div>
+            <div class="game-bar-bg">
+              <div class="game-bar-fill"></div>
+            </div>
+            <div class="game-label-row">
+              <span>Popular aim / comp maps</span>
+              <span>i7 / RTX 3070 / 32GB</span>
+            </div>
+          </div>
+
+          <!-- Warzone -->
+          <div class="game-card" data-bar="0.7">
+            <div class="game-name">Call of Duty: Warzone</div>
+            <div class="game-boost">+53% FPS</div>
+            <div class="game-fps">
+              <div>
+                <div class="fps-label">With WeqiTweaks</div>
+                <div class="fps-value">260 FPS</div>
+              </div>
+              <div>
+                <div class="fps-label">Without</div>
+                <div class="fps-value">170 FPS</div>
+              </div>
+            </div>
+            <div class="game-bar-bg">
+              <div class="game-bar-fill"></div>
+            </div>
+            <div class="game-label-row">
+              <span>Custom visibility profile</span>
+              <span>i7 / RTX 3070 / 32GB</span>
+            </div>
+          </div>
+
+          <!-- Call of Duty -->
+          <div class="game-card" data-bar="0.75">
+            <div class="game-name">Call of Duty</div>
+            <div class="game-boost">+40% FPS</div>
+            <div class="game-fps">
+              <div>
+                <div class="fps-label">With WeqiTweaks</div>
+                <div class="fps-value">365 FPS</div>
+              </div>
+              <div>
+                <div class="fps-label">Without</div>
+                <div class="fps-value">260 FPS</div>
+              </div>
+            </div>
+            <div class="game-bar-bg">
+              <div class="game-bar-fill"></div>
+            </div>
+            <div class="game-label-row">
+              <span>Ranked / scrim presets</span>
+              <span>i7 / RTX 3070 / 32GB</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- REVIEWS -->
+    <section>
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">What players say</div>
+          <h2 class="section-title">Real feedback from Weqi users</h2>
+        </div>
+        <div class="reviews-wrapper">
+          <div>
+            <p class="reviews-text">
+              Our community constantly stress-tests WeqiTweaks in scrims, arenas, ranked, and tournaments. Every
+              update is based on real in-game feel, not just synthetic benchmarks.
+            </p>
+            <div class="reviews-pill-row">
+              <div class="reviews-pill">10,000+ paid customers</div>
+              <div class="reviews-pill">50,000+ total users</div>
+              <div class="reviews-pill">Custom configs per game</div>
+            </div>
+          </div>
+          <div class="review-card">
+            <div class="stars">
+              ★ ★ ★ ★ ★
+            </div>
+            <p class="review-text">
+              “My game finally feels ‘locked in’. No random stutters, builds place faster, and I can actually track
+              people mid-fight without my aim feeling floaty.”
+            </p>
+            <div class="review-meta">
+              <span><strong>@arenaLock</strong> • Fortnite Grinder</span>
+              <span>Using WeqiTweaks: Extreme Pack</span>
+            </div>
+            <div class="review-controls">
+              <span>1 of 1</span>
+              <div class="review-nav-btns">
+                <button class="circle-btn" data-sound="hover">‹</button>
+                <button class="circle-btn" data-sound="hover">›</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="about">
+      <div class="container">
+        <div class="faq-grid">
+          <div>
+            <div class="section-kicker">Frequently Asked Questions</div>
+            <h2 class="section-title" style="text-align:left;">Everything you need to know about WeqiTweaks</h2>
+            <p class="section-sub" style="text-align:left;">
+              If you still have questions after reading this section, our Discord team is ready to help.
+            </p>
+          </div>
+          <div>
+            <div class="faq-card open">
+              <div class="faq-question">
+                <strong>Can this harm my computer?</strong>
+                <div class="faq-toggle">–</div>
+              </div>
+              <div class="faq-answer">
+                WeqiTweaks focuses on safe, reversible configuration changes. We always create restore points or backups
+                before applying anything, and you can undo tweaks if you ever want to revert.
+              </div>
+            </div>
+            <div class="faq-card">
+              <div class="faq-question">
+                <strong>Is this bannable?</strong>
+                <div class="faq-toggle">+</div>
+              </div>
+              <div class="faq-answer">
+                No. We only optimize Windows, drivers, and network behavior — we do not inject, modify, or interact with
+                game files or anti-cheat. You are not breaking any game rules by improving your PC.
+              </div>
+            </div>
+            <div class="faq-card">
+              <div class="faq-question">
+                <strong>Are these tweaks legit?</strong>
+                <div class="faq-toggle">+</div>
+              </div>
+              <div class="faq-answer">
+                Yes. WeqiTweaks is built from real-world testing, community feedback, and safe OS-level tuning. Check
+                our Discord and socials for reviews and results from other players.
+              </div>
+            </div>
+            <div class="faq-card">
+              <div class="faq-question">
+                <strong>Is this actually worth it?</strong>
+                <div class="faq-toggle">+</div>
+              </div>
+              <div class="faq-answer">
+                Think of WeqiTweaks as a “virtual upgrade”. Instead of buying new hardware, you’re squeezing more
+                performance out of what you already own — for a fraction of the price.
+              </div>
+            </div>
+            <div class="faq-card">
+              <div class="faq-question">
+                <strong>How do I get support?</strong>
+                <div class="faq-toggle">+</div>
+              </div>
+              <div class="faq-answer">
+                Join our Discord server and create a ticket. Our team handles support around the clock, and we’ll guide
+                you through every step if you’re unsure what to pick or how to install.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Discord CTA -->
+    <section id="contact">
+      <div class="container">
+        <div class="glass" style="padding:1.5rem 1.6rem; margin-top:1rem;">
+          <div class="section-header" style="margin-bottom:0;">
+            <div class="section-kicker">Need more info?</div>
+            <h2 class="section-title">Join the WeqiTweaks Discord</h2>
+            <p class="section-sub">
+              Ask questions, get support, and see real results from our community before you buy.
+            </p>
+            <div style="margin-top:1rem;">
+              <button class="btn-primary" data-sound="click" onclick="window.open('https://discord.gg/yourweqilink', '_blank')">
+                Join Discord →
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <h3>WeqiTweaks</h3>
+          <p>Pro PC optimization to boost FPS, cut latency, and improve the way your games feel.</p>
+          <div class="footer-socials">
+            <a class="footer-social" href="https://discord.gg/yourweqilink" target="_blank">𓃬</a>
+            <a class="footer-social" href="#" target="_blank">𝕏</a>
+            <a class="footer-social" href="#" target="_blank">▶</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#products">All Products</a></li>
+            <li><a href="#contact">Contact us</a></li>
+            <li><a href="#about">About us</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Products</h4>
+          <ul>
+            <li><a href="#products">Full Optimization</a></li>
+            <li><a href="#products">Extreme Tweaks</a></li>
+            <li><a href="#products">Hit Registration Pack</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Support</h4>
+          <ul>
+            <li><a href="#affiliate">Affiliate</a></li>
+            <li><a href="https://discord.gg/yourweqilink" target="_blank">Discord</a></li>
+            <li><a href="#contact">Contact Info</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2025 WeqiTweaks. All rights reserved.</span>
+        <div class="footer-bottom-links">
+          <a href="#">Terms</a>
+          <a href="#">Privacy</a>
+          <a href="#">Refunds</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- SOUNDS & ANIMATIONS -->
+  <script>
+    // ---- Simple sound manager ----
+    const soundFiles = {
+      hover: "sounds/hover.mp3",
+      click: "sounds/click.mp3",
+    };
+
+    const soundCache = {};
+
+    function playSound(type) {
+      const src = soundFiles[type];
+      if (!src) return;
+      if (!soundCache[type]) {
+        const audio = new Audio(src);
+        audio.volume = 0.25;
+        soundCache[type] = audio;
+      }
+      const audio = soundCache[type].cloneNode();
+      audio.volume = 0.25;
+      audio.play().catch(() => {});
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      // Attach sounds
+      document.querySelectorAll("[data-sound]").forEach((el) => {
+        const type = el.getAttribute("data-sound");
+        if (type === "hover") {
+          el.addEventListener("mouseenter", () => playSound("hover"));
+        }
+        if (type === "click") {
+          el.addEventListener("click", () => playSound("click"));
+        }
+      });
+
+      // Animate hero bars
+      const heroBars = document.querySelectorAll(".hero-bar-fill");
+      setTimeout(() => {
+        heroBars.forEach((bar) => {
+          const fill = parseFloat(bar.getAttribute("data-fill") || "0.4");
+          bar.style.transform = "scaleY(" + fill + ")";
+        });
+      }, 300);
+
+      // Scroll reveal for cards + sections
+      const revealEls = document.querySelectorAll(".reveal, .why-card, .game-card");
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+              if (entry.target.classList.contains("game-card")) {
+                const bar = entry.target.querySelector(".game-bar-fill");
+                const target = parseFloat(entry.target.getAttribute("data-bar") || "0.7");
+                if (bar) bar.style.transform = "scaleX(" + target + ")";
+              }
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.2 }
+      );
+      revealEls.forEach((el) => observer.observe(el));
+
+      // FAQ toggle
+      document.querySelectorAll(".faq-card").forEach((card) => {
+        const question = card.querySelector(".faq-question");
+        const toggle = card.querySelector(".faq-toggle");
+        question.addEventListener("click", () => {
+          const isOpen = card.classList.contains("open");
+          document.querySelectorAll(".faq-card").forEach((c) => {
+            c.classList.remove("open");
+            const t = c.querySelector(".faq-toggle");
+            if (t) t.textContent = "+";
+          });
+          if (!isOpen) {
+            card.classList.add("open");
+            if (toggle) toggle.textContent = "–";
+          }
+        });
+      });
+
+      // Simple mobile menu (you can expand later)
+      const menuToggle = document.querySelector(".nav-menu-toggle");
+      menuToggle.addEventListener("click", () => {
+        alert("Mobile menu placeholder – you can add a sliding drawer here later.");
+      });
+    });
+  </script>
+</body>
+</html>
